@@ -1,0 +1,78 @@
+@model IEnumerable<ProjectWeb.Data.Promotion>
+@{
+    ViewData["Title"] = "Quản lý mã khuyến mãi";
+}
+<div class="container mt-4">
+    <h3 class="fw-bold mb-3">Quản lý khuyến mãi</h3>
+
+    <!-- Filter -->
+    <div class="card p-3 mb-4">
+        <div class="row g-2 align-items-end">
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Tìm kiếm mã</label>
+                <input type="text" id="filterCode" class="form-control" value="@Context.Request.Query["code"]"
+                    placeholder="Nhập mã...">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Loại giảm giá</label>
+                <select id="filterType" class="form-select">
+                    <option value="" selected="@(String.IsNullOrEmpty(Context.Request.Query["type"]))">Tất cả</option>
+                    <option value="percent" selected="@(Context.Request.Query["type"] == "percent")">Phần trăm</option>
+                    <option value="fixed" selected="@(Context.Request.Query["type"] == "fixed")">Tiền mặt</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100" id="btnApplyFilter">Lọc</button>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-secondary w-100" id="btnResetFilter">Reset</button>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="btn btn-primary mb-3" onclick="showAddModal()">+ Thêm khuyến mãi</button>
+
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Mã</th>
+                <th>Loại</th>
+                <th>Giá trị</th>
+                <th>Ngày</th>
+                <th>Số lượt</th>
+                <th>Trạng thái</th>
+                <th class="text-center">Hành động</th>
+            </tr>
+        </thead>
+        <tbody id="promoTable">
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.PromoId</td>
+                    <td>@p.PromoCode</td>
+                    <td>@p.DiscountType</td>
+                    <td>@p.DiscountValue</td>
+                    <td>@p.StartDate - @p.EndDate</td>
+                    <td>@p.UsedCount / @p.UsageLimit</td>
+                    <td>@p.Status</td>
+                    <td class="text-center">
+                        <button class="btn btn-warning btn-sm" onclick="editPromotion(@p.PromoId)">Sửa</button>
+
+                        <button class="btn btn-danger btn-sm" onclick="deletePromotion(@p.PromoId)">Xóa</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_PromotionModal")
+
+@section Scripts {
+    <script src="~/js/Promotion.js"></script>
+}

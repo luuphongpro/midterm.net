@@ -1,0 +1,42 @@
+@model IEnumerable<ProjectWeb.Data.User>
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-3">Quản lý người dùng</h3>
+
+    <button class="btn btn-primary mb-3" onclick="showAddModal()">+ Thêm User</button>
+
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Fullname</th>
+                <th>Role</th>
+                <th>Ngày tạo</th>
+                <th class="text-center">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.UserId</td>
+                    <td>@u.Username</td>
+                    <td>@u.FullName</td>
+                    <td>@u.Role</td>
+                    <td>@u.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-warning" onclick="editUser(@u.UserId, '@u.Username', '@u.FullName', '@u.Role')">Sửa</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteUser(@u.UserId)">Xóa</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_UserModal")
+
+@section Scripts {
+    <script src="~/js/User.js"></script>
+}

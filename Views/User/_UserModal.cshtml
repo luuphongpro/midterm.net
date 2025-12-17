@@ -1,0 +1,43 @@
+<div class="modal fade" id="userModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="userForm">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="UserId" />
+
+                    <div class="mb-3">
+                        <label>Username</label>
+                        <input id="Username" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Password (để trống nếu không đổi)</label>
+                        <input type="password" id="Password" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Full Name</label>
+                        <input id="FullName" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Role</label>
+                        <select id="Role" class="form-select">
+                            <option value="admin">Admin</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

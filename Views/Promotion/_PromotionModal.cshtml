@@ -1,0 +1,68 @@
+<div class="modal fade" id="promotionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Khuyến mãi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="promoId">
+
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <label class="form-label">Mã khuyến mãi</label>
+                        <input class="form-control" id="promoCode">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Loại</label>
+                        <select class="form-select" id="discountType">
+                            <option value="percent">Phần trăm</option>
+                            <option value="fixed">Tiền mặt</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Giá trị</label>
+                        <input class="form-control" id="discountValue" type="number" step="0.01">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Ngày bắt đầu</label>
+                        <input type="date" class="form-control" id="startDate">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Ngày kết thúc</label>
+                        <input type="date" class="form-control" id="endDate">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Giá trị tối thiểu</label>
+                        <input class="form-control" id="minAmount" type="number" step="0.01">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Giới hạn lượt</label>
+                        <input class="form-control" id="usageLimit" type="number">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Trạng thái</label>
+                        <select class="form-select" id="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button class="btn btn-primary" onclick="savePromotion()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>

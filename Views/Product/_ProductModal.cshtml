@@ -1,0 +1,58 @@
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="productForm">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm sản phẩm</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="ProductId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tên sản phẩm</label>
+                            <input id="ProductName" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Giá</label>
+                            <input id="Price" type="number" class="form-control" min="0" required />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Đơn vị</label>
+                            <input id="Unit" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Thể loại</label>
+                            <select id="CategoryId" class="form-select"></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Nhà cung cấp</label>
+                            <select id="SupplierId" class="form-select"></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Barcode</label>
+                            <input id="Barcode" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Ảnh (URL)</label>
+                            <input id="ImageURL" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

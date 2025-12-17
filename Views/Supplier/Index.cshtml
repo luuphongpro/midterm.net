@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Suppplier Management";
+}
+@model IEnumerable<ProjectWeb.Data.Supplier>
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-3">Quản lý nhà cung cấp</h3>
+
+    <button class="btn btn-primary mb-3" onclick="showAddModal()">+ Thêm nhà cung cấp</button>
+
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Tên nhà cung cấp</th>
+                <th>Địa chỉ</th>
+                <th>Điện thoại</th>
+                <th>Email</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.SupplierId</td>
+                    <td>@s.Name</td>
+                    <td>@s.Address</td>
+                    <td>@s.Phone</td>
+                    <td>@s.Email</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning"
+                            onclick="editSupplier(@s.SupplierId, '@s.Name', '@s.Address', '@s.Phone', '@s.Email')">Sửa</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteSupplier(@s.SupplierId)">Xóa</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal thêm/sửa -->
+<div class="modal fade" id="supplierModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="supplierForm">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm nhà cung cấp</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="SupplierId" />
+                    <div class="mb-3">
+                        <label>Tên</label>
+                        <input id="SupplierName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Địa chỉ</label>
+                        <input id="Address" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Số điện thoại</label>
+                        <input id="Phone" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input id="Email" class="form-control" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Supplier.js" asp-append-version="true"></script>
+}

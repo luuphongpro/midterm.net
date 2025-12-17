@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Order History";
+}
+
+@section csslinks {
+    <link rel="stylesheet" href="~/css/OrderHistory.css" asp-append-version="true" />
+}
+
+<section class="content-area px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-semibold mb-0">Order History</h5>
+        <button class="btn btn-outline-primary" id="btnExport">
+            <i class="fa fa-file-export me-2"></i>Export
+        </button>
+    </div>
+
+    <div class="card p-3 mb-3">
+        <div class="row g-2 align-items-end">
+            <!-- Start Date -->
+            <div class="col-md-4">
+                <label class="form-label small text-muted">Start Date</label>
+                <input type="date" class="form-control" id="startDate">
+            </div>
+
+            <!-- End Date -->
+            <div class="col-md-4">
+                <label class="form-label small text-muted">End Date</label>
+                <input type="date" class="form-control" id="endDate">
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-md-4 d-flex gap-2">
+                <button class="btn btn-primary w-100" id="btnApplyFilter">Apply</button>
+                <button class="btn btn-outline-secondary w-100" id="btnResetFilter">Reset</button>
+            </div>
+
+        </div>
+    </div>
+    <!-- Table -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Date & Time</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="orderTableBody">
+                    @* JS render *@
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/OrderHistory.js" asp-append-version="true"></script>
+}

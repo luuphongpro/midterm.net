@@ -1,0 +1,83 @@
+﻿@* ==============================
+   Partial View: _Sidebar.cshtml
+   Dùng chung cho layout POS
+   ============================== *@
+@using Microsoft.AspNetCore.Http;
+@using System.Security.Claims
+@{
+    var fullName = User?.FindFirst("FullName")?.Value ?? "Unknown User";
+    var role = User?.FindFirst(ClaimTypes.Role)?.Value ?? "Staff";
+}
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuSidebar">
+    <div class="offcanvas-header">
+        <div class="d-flex align-items-center gap-2">
+            <div class="avatar rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center"
+                style="width: 42px; height: 42px">
+                <i class="fa fa-user"></i>
+            </div>
+            <div>
+                <div class="fw-semibold">@fullName</div>
+                <small class="text-muted">@role</small>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body p-0">
+        <div class="list-group list-group-flush">
+            <a asp-controller="Home" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                <i data-lucide="shopping-cart"></i> POS
+            </a>
+
+            <a asp-controller="BillingQueue" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                <i data-lucide="list-checks"></i> Billing Queue
+            </a>
+
+            <a asp-controller="OrderHistory" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                <i data-lucide="history"></i> Order History
+            </a>
+
+            <a asp-controller="Report" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                <i data-lucide="bar-chart-3"></i> Report
+            </a>
+
+            @if (role == "admin")
+            {
+                <a asp-controller="Setup" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                    <i data-lucide="grid"></i> Danh mục
+                </a>
+
+                <a asp-controller="Customer" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                    <i data-lucide="users"></i> Khách hàng
+                </a>
+
+                <a asp-controller="User" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                    <i data-lucide="user-cog"></i> Nhân viên
+                </a>
+
+                <a asp-controller="Inventory" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                    <i data-lucide="warehouse"></i> Quản lý kho
+                </a>
+
+                <a asp-controller="Promotion" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                    <i data-lucide="tags"></i> Quản lý mã khuyến mãi
+                </a>
+            }
+        </div>
+
+        @* <div class="mt-4 small text-muted">
+            <strong>Bakehouse</strong><br />
+            The dreamy taste & magic of sweet moments in every bite from our bakery.
+        </div> *@
+
+        <div class="mt-3">
+            <form method="post" action="/Auth/Logout">
+                <button type="submit" class="btn btn-outline-danger w-100">
+                    <i data-lucide="log-out"></i> Log Out
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

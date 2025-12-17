@@ -1,0 +1,203 @@
+@{
+    ViewData["Title"] = "Inventory";
+}
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0">Warehouse Management</h4>
+        <button class="btn btn-primary" id="btnAddProduct">
+            <i class="fa fa-plus me-2"></i> Add Product
+        </button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card p-3 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small text-muted">Search Product</label>
+                <input type="text" id="filterSearch" class="form-control" placeholder="Enter name or barcode...">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Category</label>
+                <select id="filterCategory" class="form-select">
+                    <option value="">All Categories</option>
+                    <option value="1">Seafood</option>
+                    <option value="2">Vegetables</option>
+                    <option value="3">Drinks</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Supplier</label>
+                <select id="filterSupplier" class="form-select">
+                    <option value="">All Suppliers</option>
+                    <option value="1">FreshFarm Co.</option>
+                    <option value="2">AquaWorld</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button class="btn btn-primary w-100" id="btnApplyFilter">Apply</button>
+                <button class="btn btn-outline-secondary w-100" id="btnResetFilter">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th width="5%">#</th>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Barcode</th>
+                        <th>Category</th>
+                        <th>Supplier</th>
+                        <th class="text-end">Price</th>
+                        <th>Unit</th>
+                        <th class="text-center" width="15%">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <!-- JS render -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add/Edit Product -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form id="productForm">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Add Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="productIdAdd">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Barcode</label>
+                            <input type="text" class="form-control" id="barcode">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Price</label>
+                            <input type="number" class="form-control" id="price" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Unit</label>
+                            <input type="text" class="form-control" id="unit" placeholder="e.g. kg, piece">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Category</label>
+                            <select id="categoryIdAdd" class="form-select">
+                                <option value="">Select</option>
+                                <option value="1">Seafood</option>
+                                <option value="2">Vegetables</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Supplier</label>
+                            <select id="supplierIdAdd" class="form-select">
+                                <option value="">Select</option>
+                                <option value="1">AquaWorld</option>
+                                <option value="2">FreshFarm</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Image URL</label>
+                            <input type="text" class="form-control" id="imageURL" placeholder="https://...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="productModalEdit" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="productIdEdit" />
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" id="productNameEdit" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Barcode</label>
+                        <input type="text" id="barcodeEdit" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Price</label>
+                        <input type="number" id="priceEdit" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Unit</label>
+                        <input type="text" id="unitEdit" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Image URL</label>
+                        <input type="text" id="imageURLEdit" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Category</label>
+                        <select id="categoryIdEdit" class="form-select"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Supplier</label>
+                        <select id="supplierIdEdit" class="form-select"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnSaveProduct">Save</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal thông báo -->
+<div class="modal fade" id="editSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-body p-4">
+                <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
+                <h5 class="mb-2" id="title_modal_notification">Cập nhật sản phẩm thành công!</h5>
+                <p class="text-muted mb-3" id="message_modal_notification">Thông tin sản phẩm đã được lưu lại.</p>
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/Inventory.js" asp-append-version="true"></script>
+}
